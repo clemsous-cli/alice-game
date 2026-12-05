@@ -23,7 +23,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
   const writing = phase === "answer" || phase === "feedback";
 
   return (
-    <section className="flex min-h-36 flex-1 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border-2 border-ink bg-white p-3 text-center shadow-lg shadow-ink/15 short:min-h-0 short:gap-1 short:p-2">
+    <section className="flex min-h-36 flex-1 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border-2 border-ink bg-white p-3 text-center shadow-lg shadow-ink/15 tiny:gap-1 tiny:p-1.5 short:min-h-0 short:gap-1 short:p-2">
       {(phase === "look" || phase === "revealed") && (
         <FittedText text={result.word} maxSize={110} className={wordStyle} highlight />
       )}
@@ -40,7 +40,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
 
       {writing && (
         <>
-          <p className="text-lg font-bold short:text-base">{mode === "dictation" ? "J'écoute, puis j'écris" : "J'écris le mot"}</p>
+          <p className="text-lg font-bold tiny:text-base tiny:leading-tight short:text-base">{mode === "dictation" ? "J'écoute, puis j'écris" : "J'écris le mot"}</p>
           <AnswerField
             session={session}
             isTouch={isTouch}
@@ -48,7 +48,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
             dispatch={dispatch}
             wordStyle={wordStyle}
           />
-          <div role="status" className="min-h-8 text-xl font-bold short:min-h-6 short:text-base">
+          <div role="status" className="min-h-8 text-xl font-bold tiny:min-h-6 tiny:text-base short:min-h-6 short:text-base">
             {phase === "feedback" && session.lastCorrect && <span className="text-leaf">Très bien !</span>}
             {phase === "feedback" && !session.lastCorrect && result.outcome === "pending" && (
               <span className="text-rose">Presque ! On regarde à nouveau.</span>

@@ -3,6 +3,9 @@
 /* Téléphone tenu à l'horizontale : très peu de hauteur disponible */
 @custom-variant short (@media (orientation: landscape) and (max-height: 540px));
 
+/* Petit téléphone : écran peu haut */
+@custom-variant tiny (@media (max-height: 620px));
+
 /* Couleurs et polices du style "Cahier" */
 @theme inline {
   --color-ink: #1b2a8a;
