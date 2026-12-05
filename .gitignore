@@ -1,5 +1,11 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# propre à cette installation : jamais publié
+/deploy.config.local.json
+/server.local/
+/docs/DEPLOIEMENT.md
+/docs/*.local.md
+
 # dependencies
 /node_modules
 /.pnp

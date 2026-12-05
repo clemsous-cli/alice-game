@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "postbuild": "node scripts/fix-static-export.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:rollback": "node scripts/deploy.mjs --rollback",
     "preview": "node scripts/preview.mjs",
     "preview:phone": "node scripts/preview.mjs --lan"
   },

@@ -20,6 +20,13 @@ export default function CreditsPage() {
           aucune garantie.
         </p>
         <p>
+          {/* Obligation de la licence GPL : les visiteurs doivent pouvoir obtenir le code de la version en ligne */}
+          <a className="font-bold underline" href="https://github.com/clemsous-cli/alice-game">
+            Code source de ce site
+          </a>{" "}
+          (GitHub).
+        </p>
+        <p>
           Voix enregistrées :{" "}
           <a className="underline" href="https://commons.wikimedia.org/wiki/Category:French_pronunciation">
             Wikimedia Commons

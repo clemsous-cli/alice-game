@@ -22,10 +22,11 @@ Des jeux pour apprendre, en famille, à l'école et entre amis. Premier jeu : **
 
 ## Mise en ligne
 
-Copier le contenu du dossier `out` à la racine du site sur le serveur. Aucune base de données n'est nécessaire.
+`npm run deploy` publie le site sur https://alice-game.site (voir [docs/PUBLIER.md](docs/PUBLIER.md)). Le site n'est fait que de fichiers (dossier `out`) : aucune base de données n'est nécessaire.
 
 ## Licence et crédits
 
 Logiciel libre sous licence **GNU GPL, version 2 ou ultérieure** (voir `LICENSE`).
+Code source : https://github.com/clemsous-cli/alice-game
 D'après [FlashMots](https://forge.apps.education.fr/educajou/flashmots) d'**Arnaud Champollion** (Éducajou).
 Voix enregistrées : Wikimedia Commons et Lingua Libre (CC BY-SA).
