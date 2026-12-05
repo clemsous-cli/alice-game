@@ -1,0 +1,26 @@
+# À vérifier soi-même
+
+Les essais automatiques ne peuvent ni entendre le son, ni toucher un vrai écran, ni passer le filtre d'une école.
+
+## Sur votre téléphone (wifi coupé, en 4G/5G)
+
+- [ ] https://alice-game.site s'ouvre avec le cadenas, sans avertissement
+- [ ] FlashMots, exercice « Texte » : une partie jusqu'à l'écran des résultats
+- [ ] Le clavier du jeu apparaît, et **pas** celui du téléphone
+- [ ] Un mot avec accent ou trait d'union s'écrit (touche « ëœ » pour les autres caractères)
+- [ ] En tapant vite, aucune lettre ne manque
+- [ ] Téléphone vertical puis horizontal : tout reste visible et cliquable
+- [ ] Exercice « Dictée vocale » : on **entend** le mot, et la prononciation est correcte
+- [ ] Sur iPhone : essayer aussi avec le bouton silencieux activé, puis désactivé
+- [ ] Exercice « Ardoise » : une partie complète
+- [ ] Après fermeture puis réouverture, les réglages sont conservés
+
+## Depuis l'école
+
+L'adresse contient « game » : un filtre pourrait la bloquer.
+
+- [ ] https://alice-game.site s'ouvre sur le réseau de l'école (ordinateur et tablette)
+- [ ] La dictée fait entendre les mots (les voix enregistrées viennent de `upload.wikimedia.org`)
+- [ ] Le son de la classe est suffisant
+
+Si le site est bloqué, demander au référent numérique d'autoriser `alice-game.site`.
