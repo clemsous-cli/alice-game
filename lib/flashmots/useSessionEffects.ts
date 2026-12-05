@@ -16,7 +16,7 @@ function feedbackTimeMs(session: Session): number {
 export function useSessionEffects(session: Session, dispatch: Dispatch<SessionAction>, settings: Settings) {
   const { phase, turn, mode } = session;
   const word = session.results[session.index].word;
-  const { readingFactor, memorySeconds, sound, recordedVoice } = settings;
+  const { readingFactor, memorySeconds, sound, autoSpeak, recordedVoice } = settings;
   const feedbackDelay = phase === "feedback" ? feedbackTimeMs(session) : 0;
 
   useEffect(() => {
@@ -32,9 +32,10 @@ export function useSessionEffects(session: Session, dispatch: Dispatch<SessionAc
     return () => window.clearTimeout(id);
   }, [phase, turn, word, readingFactor, memorySeconds, feedbackDelay, dispatch]);
 
-  // En dictée vocale, chaque nouvelle présentation du mot le fait entendre
+  // Chaque nouvelle présentation du mot le fait entendre : toujours en dictée vocale,
+  // et dans les autres exercices sauf si l'adulte l'a désactivé dans les réglages
   useEffect(() => {
-    if (mode === "dictation" && sound) sayWord(word, recordedVoice);
+    if (sound && (mode === "dictation" || autoSpeak)) sayWord(word, recordedVoice);
     // On ne relit pas le mot si seuls les réglages de son changent en cours de route
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [turn, mode, word]);

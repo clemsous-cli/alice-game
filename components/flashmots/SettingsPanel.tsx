@@ -32,6 +32,11 @@ export function SettingsPanel({ settings, onChange }: Props) {
         <SettingToggle label="Mots en MAJUSCULES" checked={settings.uppercase} onChange={(uppercase) => onChange({ uppercase })} />
         <SettingToggle label="Son activé" checked={settings.sound} onChange={(sound) => onChange({ sound })} />
         <SettingToggle
+          label="Dire le mot quand il s'affiche"
+          checked={settings.autoSpeak}
+          onChange={(autoSpeak) => onChange({ autoSpeak })}
+        />
+        <SettingToggle
           label="Voix enregistrées (sinon voix de l'appareil)"
           checked={settings.recordedVoice}
           onChange={(recordedVoice) => onChange({ recordedVoice })}

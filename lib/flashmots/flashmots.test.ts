@@ -36,6 +36,10 @@ describe("outils", () => {
   it("contient les cinq listes", () => {
     LEVELS.forEach((level) => expect(getWords(level).length).toBeGreaterThan(20));
   });
+  it("dit le mot automatiquement par défaut, y compris avec des réglages déjà enregistrés", () => {
+    expect(sanitizeSettings({ level: "CE1", sound: true }).autoSpeak).toBe(true);
+    expect(sanitizeSettings({ autoSpeak: false }).autoSpeak).toBe(false);
+  });
   it("ignore les réglages abîmés", () => {
     expect(sanitizeSettings("n'importe quoi")).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings({ level: "CM9", readingFactor: 100 }).readingFactor).toBe(9);

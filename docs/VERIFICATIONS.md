@@ -10,6 +10,8 @@ Les essais automatiques ne peuvent ni entendre le son, ni toucher un vrai écran
 - [ ] Un mot avec accent ou trait d'union s'écrit (touche « ëœ » pour les autres caractères)
 - [ ] En tapant vite, aucune lettre ne manque
 - [ ] Téléphone vertical puis horizontal : tout reste visible et cliquable
+- [ ] Exercice « Texte » : chaque mot est **dit** dès qu'il s'affiche, y compris le premier et les suivants
+- [ ] Réglages : décocher « Dire le mot quand il s'affiche » rend l'exercice silencieux (le bouton « Écouter » marche toujours)
 - [ ] Exercice « Dictée vocale » : on **entend** le mot, et la prononciation est correcte
 - [ ] Sur iPhone : essayer aussi avec le bouton silencieux activé, puis désactivé
 - [ ] Exercice « Ardoise » : une partie complète

@@ -11,6 +11,7 @@ export type Settings = {
   cursive: boolean;
   uppercase: boolean;
   sound: boolean;
+  autoSpeak: boolean; // le mot est dit dès qu'il s'affiche (la dictée le dit toujours)
   recordedVoice: boolean;
   strictCase: boolean;
   keepAnswer: boolean;
@@ -26,6 +27,7 @@ export const DEFAULT_SETTINGS: Settings = {
   cursive: true,
   uppercase: false,
   sound: true,
+  autoSpeak: true,
   recordedVoice: true,
   strictCase: false,
   keepAnswer: false,
@@ -39,7 +41,7 @@ const MODES: Mode[] = ["text", "dictation", "slate"];
 export function sanitizeSettings(raw: unknown): Settings {
   const input = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
   const result: Settings = { ...DEFAULT_SETTINGS };
-  const bool = (key: "cursive" | "uppercase" | "sound" | "recordedVoice" | "strictCase" | "keepAnswer" | "desktopKeyboard") => {
+  const bool = (key: "cursive" | "uppercase" | "sound" | "autoSpeak" | "recordedVoice" | "strictCase" | "keepAnswer" | "desktopKeyboard") => {
     if (typeof input[key] === "boolean") result[key] = input[key] as boolean;
   };
   const num = (key: "wordCount" | "readingFactor" | "memorySeconds", min: number, max: number) => {
@@ -51,7 +53,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   num("wordCount", 1, 200);
   num("readingFactor", 1, 9);
   num("memorySeconds", 0, 10);
-  (["cursive", "uppercase", "sound", "recordedVoice", "strictCase", "keepAnswer", "desktopKeyboard"] as const).forEach(bool);
+  (["cursive", "uppercase", "sound", "autoSpeak", "recordedVoice", "strictCase", "keepAnswer", "desktopKeyboard"] as const).forEach(bool);
   return result;
 }
 
