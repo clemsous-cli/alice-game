@@ -11,7 +11,7 @@ Des jeux pour apprendre, en famille, à l'école et entre amis. Premier jeu : **
 | `npm test` | vérifie automatiquement les règles du jeu |
 | `npm run build` | fabrique le site à mettre en ligne, dans le dossier `out` |
 | `npm run preview` | montre le site fabriqué : http://localhost:4000 |
-| `npm run preview:phone` | idem, visible aussi par les téléphones du même wifi |
+| `npm run preview:phone` | idem sur le port 4001, visible par les téléphones du même wifi (l'adresse s'affiche) |
 
 ## Organisation
 

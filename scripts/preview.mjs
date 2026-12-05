@@ -7,8 +7,8 @@ import { extname, join, resolve, sep } from "node:path";
 import { networkInterfaces } from "node:os";
 
 const root = resolve("out");
-const port = 4000;
 const shared = process.argv.includes("--lan");
+const port = shared ? 4001 : 4000;
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
