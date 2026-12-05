@@ -4,7 +4,7 @@ export default function HomePage() {
   return (
     <main className="safe-area mx-auto flex min-h-dvh max-w-3xl flex-col gap-8">
       <header className="border-b-[3px] border-margin px-3 pt-4 pb-2">
-        <h1 className="font-cursive text-4xl leading-loose sm:text-5xl">Alice Game</h1>
+        <h1 className="mb-4 font-cursive text-4xl leading-loose sm:text-5xl">Alice Game</h1>
         <p className="text-lg">Des jeux pour apprendre, en famille, à l&apos;école et entre amis.</p>
       </header>
 
