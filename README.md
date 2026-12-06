@@ -29,4 +29,4 @@ Des jeux pour apprendre, en famille, à l'école et entre amis. Premier jeu : **
 Logiciel libre sous licence **GNU GPL, version 2 ou ultérieure** (voir `LICENSE`).
 Code source : https://github.com/clemsous-cli/alice-game
 D'après [FlashMots](https://forge.apps.education.fr/educajou/flashmots) d'**Arnaud Champollion** (Éducajou).
-Voix enregistrées : Wikimedia Commons et Lingua Libre (CC BY-SA).
+Voix enregistrées (`public/voices/`) : Wikimedia Commons et Lingua Libre. Elles ne sont pas sous GPL : chacune garde sa licence, listée dans `lib/flashmots/voiceCredits.json` et sur la page « Auteurs des voix » du site.

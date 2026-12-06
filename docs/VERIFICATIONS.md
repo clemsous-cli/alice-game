@@ -22,7 +22,7 @@ Les essais automatiques ne peuvent ni entendre le son, ni toucher un vrai écran
 L'adresse contient « game » : un filtre pourrait la bloquer.
 
 - [ ] https://alice-game.site s'ouvre sur le réseau de l'école (ordinateur et tablette)
-- [ ] La dictée fait entendre les mots (les voix enregistrées viennent de `upload.wikimedia.org`)
+- [ ] La dictée fait entendre les mots avec la voix enregistrée
 - [ ] Le son de la classe est suffisant
 
 Si le site est bloqué, demander au référent numérique d'autoriser `alice-game.site`.

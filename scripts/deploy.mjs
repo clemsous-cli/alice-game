@@ -53,7 +53,19 @@ async function checkSite() {
     ["/credits/", 200],
     ["/page-qui-n-existe-pas/", 404],
   ];
+  // Une voix enregistrée, pour vérifier que le serveur la fournit bien comme un son
+  const voice = Object.values(JSON.parse(readFileSync("lib/flashmots/recordings.json", "utf8")))[0];
   let ok = true;
+  try {
+    const response = await fetch(config.siteUrl + voice, { signal: AbortSignal.timeout(15000) });
+    const type = response.headers.get("content-type");
+    const good = response.status === 200 && type?.startsWith("audio/");
+    console.log(`${good ? "✔" : "✖"} ${voice} → ${response.status} ${type}`);
+    ok &&= good;
+  } catch (error) {
+    console.log(`✖ ${voice} → ${error.cause?.code ?? error.message}`);
+    ok = false;
+  }
   for (const [path, status] of expected) {
     try {
       const response = await fetch(config.siteUrl + path, { signal: AbortSignal.timeout(15000) });

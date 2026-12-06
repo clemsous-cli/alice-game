@@ -1,8 +1,11 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createSession, sessionReducer, type Session, type SessionAction } from "./session";
 import { sanitizeSettings, DEFAULT_SETTINGS } from "./settings";
 import { isCorrectAnswer, pickWords, readingTimeMs } from "./text";
 import { getWords, LEVELS } from "./lists";
+import recordings from "./recordings.json";
+import voiceCredits from "./voiceCredits.json";
 
 const run = (session: Session, ...actions: SessionAction[]) => actions.reduce(sessionReducer, session);
 const options = { mode: "text" as const, strictCase: false, keepAnswer: false };
@@ -84,5 +87,19 @@ describe("déroulement d'un exercice", () => {
     const hidden = run(start, ...show);
     expect(hidden.phase).toBe("hidden");
     expect(run(hidden, { type: "reveal" }, { type: "next" }).phase).toBe("done");
+  });
+});
+
+describe("voix enregistrées", () => {
+  it("sont toutes fournies par le site, avec leur auteur et leur licence", () => {
+    const entries = Object.entries(recordings);
+    expect(entries.length).toBeGreaterThan(150);
+    for (const [word, path] of entries) {
+      expect(path).toMatch(/^\/voices\/[a-z0-9-]+\.mp3$/);
+      expect(existsSync(`public${path}`), path).toBe(true);
+      const credit = voiceCredits.find((c) => c.word === word);
+      expect(credit?.author, word).toBeTruthy();
+      expect(credit?.license, word).toBeTruthy();
+    }
   });
 });

@@ -3,6 +3,7 @@
 //   - les adresses des voix enregistrées, uniquement pour ces mots (depuis urls.js)
 // Les fichiers sources sont lus comme du TEXTE : aucun code n'est exécuté.
 // Usage : node scripts/import-flashmots-data.mjs <dossier du FlashMots original>
+// Puis  : node scripts/fetch-voices.mjs  (copie les voix dans le projet)
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -45,7 +46,7 @@ const words = [...new Set(Object.values(lists).flat())].sort((a, b) => a.localeC
 for (const word of words) {
   const key = word.toLowerCase();
   // Même ordre de priorité que l'original : Wikimedia, puis Lingua Libre
-  if (wikimedia.has(key)) {
+  if (wikimedia.has(key) && !wikimedia.get(key).includes("#N/D")) {
     recordings[key] = "https://upload.wikimedia.org/wikipedia/commons/" + wikimedia.get(key);
     continue;
   }
@@ -57,7 +58,7 @@ for (const word of words) {
 }
 
 writeFileSync("lib/flashmots/wordLists.json", JSON.stringify(lists, null, 1) + "\n");
-writeFileSync("lib/flashmots/recordings.json", JSON.stringify(recordings, null, 1) + "\n");
+writeFileSync("scripts/voice-sources.json", JSON.stringify(recordings, null, 1) + "\n");
 console.log(`${words.length} mots, ${Object.keys(recordings).length} avec une voix enregistrée.`);
 console.log("Sans voix :", words.filter((w) => !recordings[w.toLowerCase()]).join(", "));
 console.log(Object.entries(lists).map(([k, v]) => `${k}: ${v.length}`).join(" | "));
