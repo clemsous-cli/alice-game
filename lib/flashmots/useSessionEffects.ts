@@ -12,6 +12,10 @@ function feedbackTimeMs(session: Session): number {
   return session.results[session.index].outcome === "failed" ? 3000 : 1800;
 }
 
+// Pause avant que la voix ne parte : l'enfant a le temps de se préparer, et le début du son n'est pas avalé
+// par le changement d'écran (c'était le cas surtout sur téléphone)
+const VOICE_DELAY_MS = 1000;
+
 /** Les chronos et le son : tout ce qui se déclenche tout seul pendant l'exercice. */
 export function useSessionEffects(session: Session, dispatch: Dispatch<SessionAction>, settings: Settings) {
   const { phase, turn, mode } = session;
@@ -33,9 +37,15 @@ export function useSessionEffects(session: Session, dispatch: Dispatch<SessionAc
   }, [phase, turn, word, readingFactor, memorySeconds, feedbackDelay, dispatch]);
 
   // Chaque nouvelle présentation du mot le fait entendre : toujours en dictée vocale,
-  // et dans les autres exercices sauf si l'adulte l'a désactivé dans les réglages
+  // et dans les autres exercices sauf si l'adulte l'a désactivé dans les réglages.
+  // La voix part après une seconde, sans jamais dépasser le temps d'affichage du mot
+  // (réglage « lecture rapide » : le mot ne doit pas disparaître avant d'être dit).
   useEffect(() => {
-    if (sound && (mode === "dictation" || autoSpeak)) sayWord(word, recordedVoice);
+    if (!sound || (mode !== "dictation" && !autoSpeak)) return;
+    const delay = mode === "dictation" ? VOICE_DELAY_MS : Math.min(VOICE_DELAY_MS, readingTimeMs(word, readingFactor) * 0.6);
+    const id = window.setTimeout(() => sayWord(word, recordedVoice), delay);
+    // Si on change de mot avant la fin de l'attente, la voix du mot précédent ne part pas
+    return () => window.clearTimeout(id);
     // On ne relit pas le mot si seuls les réglages de son changent en cours de route
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [turn, mode, word]);
