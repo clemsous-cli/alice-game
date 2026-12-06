@@ -2,11 +2,11 @@ import { resultColor } from "@/lib/flashmots/resultColor";
 import type { Session } from "@/lib/flashmots/session";
 import { ActionButton } from "./ActionButton";
 
-type Props = { session: Session; onSameSeries: () => void; onNewSeries: () => void; onHome: () => void };
+type Props = { session: Session; noun: "mot" | "nombre"; onSameSeries: () => void; onNewSeries: () => void; onHome: () => void };
 
 const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? "s" : ""}`;
 
-export function ResultsScreen({ session, onSameSeries, onNewSeries, onHome }: Props) {
+export function ResultsScreen({ session, noun, onSameSeries, onNewSeries, onHome }: Props) {
   const found = session.results.filter((r) => r.outcome === "success").length;
   const total = session.results.length;
 
@@ -16,8 +16,8 @@ export function ResultsScreen({ session, onSameSeries, onNewSeries, onHome }: Pr
         <h1 className="font-cursive text-3xl leading-loose">{found === 0 && session.mode !== "slate" ? "Courage !" : "Bravo !"}</h1>
         <p className="text-xl font-bold">
           {session.mode === "slate"
-            ? `${plural(total, "mot")} ${total > 1 ? "travaillés" : "travaillé"}`
-            : `${found} sur ${plural(total, "mot")} ${found > 1 ? "trouvés" : "trouvé"}`}
+            ? `${plural(total, noun)} ${total > 1 ? "travaillés" : "travaillé"}`
+            : `${found} sur ${plural(total, noun)} ${found > 1 ? "trouvés" : "trouvé"}`}
         </p>
       </header>
 
@@ -37,9 +37,9 @@ export function ResultsScreen({ session, onSameSeries, onNewSeries, onHome }: Pr
 
       <div className="mt-auto flex flex-col gap-2">
         <div className="flex gap-2">
-          <ActionButton onClick={onSameSeries}>Les mêmes mots</ActionButton>
+          <ActionButton onClick={onSameSeries}>{`Les mêmes ${noun}s`}</ActionButton>
           <ActionButton kind="primary" onClick={onNewSeries}>
-            Nouveaux mots
+            {noun === "nombre" ? "Nouveaux nombres" : "Nouveaux mots"}
           </ActionButton>
         </div>
         <div className="flex">

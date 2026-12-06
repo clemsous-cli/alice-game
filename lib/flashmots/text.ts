@@ -1,4 +1,5 @@
 // Outils sur le texte : comparaison des réponses et calcul du temps de lecture.
+import { ignoreHyphens, isNumberInLetters } from "./numbers";
 
 /**
  * Uniformise un texte avant comparaison : un téléphone ou un traitement de texte
@@ -21,8 +22,13 @@ export function normalizeText(text: string): string {
 
 /** La réponse est-elle juste ? Les majuscules ne comptent que si strictCase est activé. */
 export function isCorrectAnswer(typed: string, expected: string, strictCase: boolean): boolean {
-  const a = normalizeText(typed);
-  const b = normalizeText(expected);
+  let a = normalizeText(typed);
+  let b = normalizeText(expected);
+  // Nombres en lettres : « vingt-et-un » (orthographe rectifiée) vaut « vingt et un »
+  if (isNumberInLetters(b)) {
+    a = ignoreHyphens(a);
+    b = ignoreHyphens(b);
+  }
   return strictCase ? a === b : a.toLocaleLowerCase("fr") === b.toLocaleLowerCase("fr");
 }
 

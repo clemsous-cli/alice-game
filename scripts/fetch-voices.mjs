@@ -1,5 +1,5 @@
 // Copie les voix enregistrées dans le projet, pour que le site les fournisse lui-même.
-//   - lit les adresses d'origine dans scripts/voice-sources.json
+//   - lit les adresses d'origine dans scripts/voice-sources.json (mots) et scripts/number-voice-sources.json (nombres de 0 à 100)
 //   - télécharge la version MP3 de chaque enregistrement (lue par tous les appareils, iPhone compris)
 //   - note l'auteur et la licence de chacun (obligation des licences Creative Commons)
 // Les fichiers déjà présents ne sont pas retéléchargés : en cas d'interruption, relancer suffit.
@@ -103,6 +103,11 @@ async function readInfo(titles) {
 }
 
 const sources = JSON.parse(readFileSync("scripts/voice-sources.json", "utf8"));
+// Les nombres s'ajoutent aux mots ; si un mot de la liste est aussi un nombre (« un »), on garde l'enregistrement du mot
+if (existsSync("scripts/number-voice-sources.json")) {
+  const numberSources = JSON.parse(readFileSync("scripts/number-voice-sources.json", "utf8"));
+  for (const [text, url] of Object.entries(numberSources)) sources[text] ??= url;
+}
 const words = Object.keys(sources).sort((a, b) => a.localeCompare(b, "fr"));
 const info = await readInfo(words.map((word) => titleOf(sources[word])));
 

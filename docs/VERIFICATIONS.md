@@ -16,13 +16,17 @@ Les essais automatiques ne peuvent ni entendre le son, ni toucher un vrai écran
 - [ ] Sur iPhone : essayer aussi avec le bouton silencieux activé, puis désactivé
 - [ ] Exercice « Ardoise » : une partie complète
 - [ ] Après fermeture puis réouverture, les réglages sont conservés
+- [ ] Liste « Nombres », « Dictée vocale », de 0 à 20 : on entend chaque nombre, en voix enregistrée
+- [ ] Écriture « chiffres » : un pavé de chiffres s'affiche (et pas le clavier à lettres) ; « lettres » : le clavier à lettres
+- [ ] Raccourci « Dizaines » : seuls 10, 20, 30… 100 sont dictés
+- [ ] Un nombre au-delà de 100 (« deux cent trois ») est dit avec la voix de l'appareil : comprendre ce qu'il dit
 
 ## Depuis l'école
 
 L'adresse contient « game » : un filtre pourrait la bloquer.
 
 - [ ] https://alice-game.site s'ouvre sur le réseau de l'école (ordinateur et tablette)
-- [ ] La dictée fait entendre les mots avec la voix enregistrée
+- [ ] La dictée fait entendre les mots et les nombres (jusqu'à 100) avec la voix enregistrée
 - [ ] Le son de la classe est suffisant
 
 Si le site est bloqué, demander au référent numérique d'autoriser `alice-game.site`.

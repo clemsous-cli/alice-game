@@ -1,9 +1,10 @@
 // Réglages du jeu, gardés dans le navigateur de l'appareil (rien n'est envoyé sur Internet).
-import { LEVELS, type Level } from "./lists";
+import { LEVELS, NUMBERS, type ListChoice } from "./lists";
+import { MAX_NUMBER, type NumberWriting } from "./numbers";
 import type { Mode } from "./session";
 
 export type Settings = {
-  level: Level;
+  level: ListChoice; // CP à CM2, ou « Nombres »
   mode: Mode;
   wordCount: number;
   readingFactor: number; // 1 (rapide) à 9 (lent)
@@ -16,7 +17,13 @@ export type Settings = {
   strictCase: boolean;
   keepAnswer: boolean;
   desktopKeyboard: boolean; // clavier à l'écran affiché sur ordinateur
+  numberFrom: number; // dictée de nombres : du plus petit…
+  numberTo: number; // …au plus grand
+  numberStep: 1 | 10 | 100; // tous les nombres, les dizaines ou les centaines
+  numberWriting: NumberWriting; // l'enfant écrit en chiffres ou en lettres
 };
+
+export const NUMBER_STEPS = [1, 10, 100] as const;
 
 export const DEFAULT_SETTINGS: Settings = {
   level: "CP",
@@ -32,6 +39,10 @@ export const DEFAULT_SETTINGS: Settings = {
   strictCase: false,
   keepAnswer: false,
   desktopKeyboard: false,
+  numberFrom: 0,
+  numberTo: 20,
+  numberStep: 1,
+  numberWriting: "digits",
 };
 
 const STORAGE_KEY = "alice-game:flashmots";
@@ -48,11 +59,21 @@ export function sanitizeSettings(raw: unknown): Settings {
     const value = input[key];
     if (typeof value === "number" && Number.isFinite(value)) result[key] = Math.min(max, Math.max(min, value));
   };
-  if (LEVELS.includes(input.level as Level)) result.level = input.level as Level;
+  if (LEVELS.includes(input.level as never) || input.level === NUMBERS) result.level = input.level as ListChoice;
   if (MODES.includes(input.mode as Mode)) result.mode = input.mode as Mode;
   num("wordCount", 1, 200);
   num("readingFactor", 1, 9);
   num("memorySeconds", 0, 10);
+  const whole = (key: "numberFrom" | "numberTo") => {
+    const value = input[key];
+    if (typeof value === "number" && Number.isFinite(value)) result[key] = Math.min(MAX_NUMBER, Math.max(0, Math.round(value)));
+  };
+  whole("numberFrom");
+  whole("numberTo");
+  // Un intervalle à l'envers (de 50 à 20) est remis dans l'ordre
+  if (result.numberFrom > result.numberTo) [result.numberFrom, result.numberTo] = [result.numberTo, result.numberFrom];
+  if (NUMBER_STEPS.includes(input.numberStep as never)) result.numberStep = input.numberStep as Settings["numberStep"];
+  if (input.numberWriting === "digits" || input.numberWriting === "letters") result.numberWriting = input.numberWriting;
   (["cursive", "uppercase", "sound", "autoSpeak", "recordedVoice", "strictCase", "keepAnswer", "desktopKeyboard"] as const).forEach(bool);
   return result;
 }

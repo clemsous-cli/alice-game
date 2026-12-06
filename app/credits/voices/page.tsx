@@ -21,7 +21,7 @@ export default function VoiceCreditsPage() {
       <h1 className="border-b-[3px] border-margin px-3 pt-4 pb-3 text-3xl font-bold">Auteurs des voix</h1>
       <p className="px-3">
         Les {voiceCredits.length} enregistrements viennent de Wikimedia Commons, dans leur version MP3. Chaque mot mène à
-        la page du fichier d&apos;origine.
+        la page du fichier d&apos;origine (mots, puis nombres de 0 à 100).
       </p>
       {groups.map((group) => {
         const { author, license, licenseUrl } = group[0];

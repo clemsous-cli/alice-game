@@ -1,5 +1,6 @@
 // Prononciation des mots : voix humaine enregistrée si possible,
 // sinon voix de synthèse de l'appareil.
+import { spokenForm } from "./numbers";
 import recordings from "./recordings.json";
 
 const RECORDINGS: Record<string, string> = recordings;
@@ -23,8 +24,10 @@ export function stopSpeaking() {
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
-export function sayWord(word: string, useRecording: boolean) {
+export function sayWord(shown: string, useRecording: boolean) {
   stopSpeaking();
+  // Un nombre en chiffres est dit en lettres : « 47 » devient « quarante-sept »
+  const word = spokenForm(shown);
   const url = useRecording ? RECORDINGS[word.toLocaleLowerCase("fr")] : undefined;
   if (!url) {
     speakWithDevice(word);

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { getWords } from "@/lib/flashmots/lists";
+import { listFor, NUMBERS } from "@/lib/flashmots/lists";
 import type { Settings } from "@/lib/flashmots/settings";
 import { LevelPicker } from "./LevelPicker";
 import { ModePicker } from "./ModePicker";
+import { NumberOptions } from "./NumberOptions";
 import { SettingsPanel } from "./SettingsPanel";
 import { WordCountStepper } from "./WordCountStepper";
 
@@ -15,7 +16,13 @@ type Props = {
 };
 
 export function SetupScreen({ settings, onSettingsChange, onStart }: Props) {
-  const available = getWords(settings.level).length;
+  const isNumbers = settings.level === NUMBERS;
+  const available = listFor(settings.level, {
+    from: settings.numberFrom,
+    to: settings.numberTo,
+    step: settings.numberStep,
+    writing: settings.numberWriting,
+  }).length;
 
   return (
     <main className="safe-area mx-auto flex min-h-dvh max-w-3xl flex-col gap-5">
@@ -28,10 +35,12 @@ export function SetupScreen({ settings, onSettingsChange, onStart }: Props) {
 
       <div className="flex flex-col gap-5 px-2">
         <LevelPicker value={settings.level} onChange={(level) => onSettingsChange({ level })} />
-        <ModePicker value={settings.mode} onChange={(mode) => onSettingsChange({ mode })} />
+        {isNumbers && <NumberOptions settings={settings} onChange={onSettingsChange} />}
+        <ModePicker value={settings.mode} noun={isNumbers ? "nombre" : "mot"} onChange={(mode) => onSettingsChange({ mode })} />
         <WordCountStepper
           value={Math.min(settings.wordCount, available)}
           max={available}
+          noun={isNumbers ? "nombre" : "mot"}
           onChange={(wordCount) => onSettingsChange({ wordCount })}
         />
         <SettingsPanel settings={settings} onChange={onSettingsChange} />
@@ -42,7 +51,8 @@ export function SetupScreen({ settings, onSettingsChange, onStart }: Props) {
         <button
           type="button"
           onClick={onStart}
-          className="min-h-16 w-full rounded-md bg-rose px-10 text-2xl font-bold text-white shadow-lg shadow-ink/20 sm:w-auto"
+          disabled={available === 0}
+          className="min-h-16 w-full rounded-md bg-rose px-10 text-2xl font-bold text-white shadow-lg shadow-ink/20 disabled:opacity-40 sm:w-auto"
         >
           Je commence
         </button>

@@ -2,6 +2,7 @@
 
 import { useEffect, useReducer, useRef } from "react";
 import { sessionReducer, type Session } from "@/lib/flashmots/session";
+import { isDigits } from "@/lib/flashmots/numbers";
 import type { Settings } from "@/lib/flashmots/settings";
 import { useAnswerInput } from "@/lib/flashmots/useAnswerInput";
 import { useSessionEffects } from "@/lib/flashmots/useSessionEffects";
@@ -48,7 +49,7 @@ export function PlayScreen({ initialSession, settings, onSettingsChange, onFinis
         </div>
         {showKeyboard && (
           <div className="short:w-3/5 short:self-end">
-            <VirtualKeyboard uppercase={settings.uppercase} onType={insert} onErase={erase} />
+            <VirtualKeyboard uppercase={settings.uppercase} numeric={isDigits(session.results[session.index].word)} onType={insert} onErase={erase} />
           </div>
         )}
       </div>

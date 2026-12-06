@@ -1,6 +1,7 @@
 import type { Dispatch, RefObject } from "react";
 import type { Session, SessionAction } from "@/lib/flashmots/session";
 import type { Settings } from "@/lib/flashmots/settings";
+import { NUMBERS } from "@/lib/flashmots/lists";
 import { readingTimeMs } from "@/lib/flashmots/text";
 import { AnswerField } from "./AnswerField";
 import { FittedText } from "./FittedText";
@@ -20,6 +21,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
   const result = session.results[session.index];
   // La cursive n'est pas lisible en majuscules : on passe alors en écriture droite
   const wordStyle = settings.uppercase ? "font-bold uppercase" : settings.cursive ? "font-cursive" : "font-bold";
+  const noun = settings.level === NUMBERS ? "nombre" : "mot";
   const writing = phase === "answer" || phase === "feedback";
 
   return (
@@ -31,7 +33,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
 
       {phase === "memorize" && (
         <>
-          <p className="text-2xl font-bold">{mode === "slate" ? "Écris le mot sur ton ardoise" : "Garde le mot dans ta tête…"}</p>
+          <p className="text-2xl font-bold">{mode === "slate" ? `Écris le ${noun} sur ton ardoise` : `Garde le ${noun} dans ta tête…`}</p>
           <TimeBar key={`memory-${turn}`} durationMs={settings.memorySeconds * 1000} />
         </>
       )}
@@ -40,7 +42,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
 
       {writing && (
         <>
-          <p className="text-lg font-bold tiny:text-base tiny:leading-tight short:text-base">{mode === "dictation" ? "J'écoute, puis j'écris" : "J'écris le mot"}</p>
+          <p className="text-lg font-bold tiny:text-base tiny:leading-tight short:text-base">{mode === "dictation" ? "J'écoute, puis j'écris" : `J'écris le ${noun}`}</p>
           <AnswerField
             session={session}
             isTouch={isTouch}
@@ -55,7 +57,7 @@ export function WordCard({ session, settings, isTouch, inputRef, dispatch }: Pro
             )}
             {phase === "feedback" && result.outcome === "failed" && (
               <span className="text-rose">
-                Le mot était : <span className={wordStyle}>{result.word}</span>
+                Le {noun} était : <span className={wordStyle}>{result.word}</span>
               </span>
             )}
           </div>

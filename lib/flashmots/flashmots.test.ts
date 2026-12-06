@@ -4,6 +4,7 @@ import { createSession, sessionReducer, type Session, type SessionAction } from 
 import { sanitizeSettings, DEFAULT_SETTINGS } from "./settings";
 import { isCorrectAnswer, pickWords, readingTimeMs } from "./text";
 import { getWords, LEVELS } from "./lists";
+import { isDigits, numberToFrench, numberWords, spokenForm } from "./numbers";
 import recordings from "./recordings.json";
 import voiceCredits from "./voiceCredits.json";
 
@@ -101,5 +102,56 @@ describe("voix enregistrées", () => {
       expect(credit?.author, word).toBeTruthy();
       expect(credit?.license, word).toBeTruthy();
     }
+  });
+});
+
+describe("dictée de nombres", () => {
+  it("écrit les nombres en lettres comme à l'école", () => {
+    const expected: Record<number, string> = {
+      0: "zéro", 1: "un", 16: "seize", 17: "dix-sept", 20: "vingt", 21: "vingt et un", 22: "vingt-deux",
+      31: "trente et un", 69: "soixante-neuf", 70: "soixante-dix", 71: "soixante et onze", 72: "soixante-douze",
+      77: "soixante-dix-sept", 80: "quatre-vingts", 81: "quatre-vingt-un", 91: "quatre-vingt-onze",
+      99: "quatre-vingt-dix-neuf", 100: "cent", 101: "cent un", 180: "cent quatre-vingts", 200: "deux cents",
+      201: "deux cent un", 280: "deux cent quatre-vingts", 381: "trois cent quatre-vingt-un", 999: "neuf cent quatre-vingt-dix-neuf",
+      1000: "mille",
+    };
+    for (const [n, text] of Object.entries(expected)) expect(numberToFrench(Number(n)), n).toBe(text);
+  });
+  it("donne un texte différent à chaque nombre de 0 à 1000", () => {
+    const all = Array.from({ length: 1001 }, (_, n) => numberToFrench(n));
+    expect(new Set(all).size).toBe(1001);
+  });
+  it("tire les nombres de l'intervalle, de 1, 10 ou 100 en 100", () => {
+    const options = { from: 0, to: 5, step: 1, writing: "digits" as const };
+    expect(numberWords(options)).toEqual(["0", "1", "2", "3", "4", "5"]);
+    expect(numberWords({ ...options, from: 5, to: 50, step: 10 })).toEqual(["10", "20", "30", "40", "50"]);
+    expect(numberWords({ ...options, from: 100, to: 1000, step: 100 })).toHaveLength(10);
+    expect(numberWords({ ...options, from: 11, to: 19, step: 10 })).toEqual([]);
+    expect(numberWords({ ...options, from: 20, to: 22, writing: "letters" })).toEqual(["vingt", "vingt et un", "vingt-deux"]);
+  });
+  it("accepte les deux orthographes des nombres en lettres, mais pas les fautes", () => {
+    expect(isCorrectAnswer("vingt-et-un", "vingt et un", false)).toBe(true);
+    expect(isCorrectAnswer("quarante sept", "quarante-sept", false)).toBe(true);
+    expect(isCorrectAnswer("Quatre-vingt", "quatre-vingts", false)).toBe(false);
+    expect(isCorrectAnswer("deux cent", "deux cents", false)).toBe(false);
+    expect(isCorrectAnswer("peut être", "peut-être", false)).toBe(false); // seuls les nombres sont concernés
+    expect(isCorrectAnswer(" 47 ", "47", false)).toBe(true);
+  });
+  it("fait dire les chiffres en lettres", () => {
+    expect(spokenForm("47")).toBe("quarante-sept");
+    expect(spokenForm("nous")).toBe("nous");
+    expect(isDigits("47")).toBe(true);
+    expect(isDigits("4a")).toBe(false);
+  });
+  it("garde des réglages de nombres valides", () => {
+    expect(sanitizeSettings({ level: "Nombres" }).level).toBe("Nombres");
+    expect(sanitizeSettings({ numberFrom: 50, numberTo: 20 })).toMatchObject({ numberFrom: 20, numberTo: 50 });
+    expect(sanitizeSettings({ numberTo: 99999, numberStep: 7, numberWriting: "x" })).toMatchObject({
+      numberTo: 1000, numberStep: 1, numberWriting: "digits",
+    });
+  });
+  it("a une voix enregistrée pour chaque nombre de 0 à 100", () => {
+    const missing = Array.from({ length: 101 }, (_, n) => numberToFrench(n)).filter((text) => !(text in recordings));
+    expect(missing).toEqual([]);
   });
 });

@@ -9,16 +9,36 @@ const LAST_LETTERS = "wxcvbn'-";
 // Deux pages de caractères spéciaux : les plus fréquents d'abord
 const SPECIAL_PAGES = ["éèàêçùâîô", "ûïëüœæ,."];
 
-type Props = { uppercase: boolean; onType: (text: string) => void; onErase: () => void };
+type Props = { uppercase: boolean; numeric: boolean; onType: (text: string) => void; onErase: () => void };
+
+const DIGIT_ROWS = ["12345", "67890"];
 
 /** Clavier AZERTY intégré au jeu. */
-export function VirtualKeyboard({ uppercase, onType, onErase }: Props) {
+export function VirtualKeyboard({ uppercase, numeric, onType, onErase }: Props) {
   const [page, setPage] = useState(0);
   const key = (char: string) => (
     <KeyboardKey key={char} onPress={() => onType(char)}>
       {uppercase ? char.toLocaleUpperCase("fr") : char}
     </KeyboardKey>
   );
+
+  // Dictée de nombres écrits en chiffres : un pavé de chiffres, sans lettres
+  if (numeric) {
+    return (
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-1.5 select-none short:gap-1 short:[--key-height:clamp(30px,11dvh,44px)]">
+        {DIGIT_ROWS.map((row) => (
+          <div key={row} className="flex gap-1">
+            {[...row].map(key)}
+          </div>
+        ))}
+        <div className="flex justify-center">
+          <KeyboardKey label="Effacer un chiffre" onPress={onErase} className="max-w-[50%] bg-[#ffe0ec]">
+            <EraseIcon />
+          </KeyboardKey>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-1.5 select-none short:gap-1 short:[--key-height:clamp(30px,11dvh,44px)]">

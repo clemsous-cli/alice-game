@@ -1,6 +1,6 @@
-import { LEVEL_COLORS, LEVELS, type Level } from "@/lib/flashmots/lists";
+import { LEVEL_COLORS, LEVELS, NUMBERS, type ListChoice } from "@/lib/flashmots/lists";
 
-type Props = { value: Level; onChange: (level: Level) => void };
+type Props = { value: ListChoice; onChange: (choice: ListChoice) => void };
 
 export function LevelPicker({ value, onChange }: Props) {
   return (
@@ -20,6 +20,17 @@ export function LevelPicker({ value, onChange }: Props) {
             {level}
           </button>
         ))}
+        {/* Les nombres ont leur propre ligne : le mot est trop long pour tenir dans une case de niveau */}
+        <button
+          type="button"
+          aria-pressed={value === NUMBERS}
+          onClick={() => onChange(NUMBERS)}
+          className={`col-span-5 min-h-14 rounded border-[3px] text-xl font-bold shadow-md shadow-ink/15 sm:min-h-16 sm:text-2xl ${LEVEL_COLORS[NUMBERS]} ${
+            value === NUMBERS ? "-translate-y-1 border-ink" : "border-transparent"
+          }`}
+        >
+          Nombres
+        </button>
       </div>
     </section>
   );

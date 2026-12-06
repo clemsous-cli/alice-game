@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getWords } from "@/lib/flashmots/lists";
+import { listFor, NUMBERS } from "@/lib/flashmots/lists";
 import { createSession, type Session } from "@/lib/flashmots/session";
 import { stopSpeaking } from "@/lib/flashmots/speech";
 import { pickWords } from "@/lib/flashmots/text";
@@ -30,7 +30,15 @@ export function FlashMotsGame() {
     if (settings.mode === "dictation" && !settings.sound) updateSettings({ sound: true });
   }
 
-  const startNewSeries = () => startWith(pickWords(getWords(settings.level), settings.wordCount));
+  const startNewSeries = () => {
+    const list = listFor(settings.level, {
+      from: settings.numberFrom,
+      to: settings.numberTo,
+      step: settings.numberStep,
+      writing: settings.numberWriting,
+    });
+    if (list.length > 0) startWith(pickWords(list, settings.wordCount));
+  };
 
   function goToSetup() {
     stopSpeaking();
@@ -42,6 +50,7 @@ export function FlashMotsGame() {
     return (
       <ResultsScreen
         session={finished}
+        noun={settings.level === NUMBERS ? "nombre" : "mot"}
         onSameSeries={() => {
           const words = finished.results.map((r) => r.word);
           startWith(pickWords(words, words.length)); // mêmes mots, dans un autre ordre

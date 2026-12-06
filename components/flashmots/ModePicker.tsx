@@ -1,14 +1,14 @@
 import type { Mode } from "@/lib/flashmots/session";
 
-const MODES: { id: Mode; name: string; help: string }[] = [
-  { id: "text", name: "Texte", help: "Le mot s'affiche, puis se cache. Je l'écris." },
-  { id: "dictation", name: "Dictée vocale", help: "J'entends le mot et je l'écris." },
-  { id: "slate", name: "Ardoise", help: "On écrit sur l'ardoise, l'adulte montre la correction." },
+const MODES: { id: Mode; name: string; help: (noun: string) => string }[] = [
+  { id: "text", name: "Texte", help: (noun) => `Le ${noun} s'affiche, puis se cache. Je l'écris.` },
+  { id: "dictation", name: "Dictée vocale", help: (noun) => `J'entends le ${noun} et je l'écris.` },
+  { id: "slate", name: "Ardoise", help: () => "On écrit sur l'ardoise, l'adulte montre la correction." },
 ];
 
-type Props = { value: Mode; onChange: (mode: Mode) => void };
+type Props = { value: Mode; noun: "mot" | "nombre"; onChange: (mode: Mode) => void };
 
-export function ModePicker({ value, onChange }: Props) {
+export function ModePicker({ value, noun, onChange }: Props) {
   return (
     <section>
       <h2 className="mb-3 text-xl font-bold">2. Je choisis mon exercice</h2>
@@ -27,7 +27,7 @@ export function ModePicker({ value, onChange }: Props) {
           </button>
         ))}
       </div>
-      <p className="mt-2 min-h-12">{MODES.find((mode) => mode.id === value)?.help}</p>
+      <p className="mt-2 min-h-12">{MODES.find((mode) => mode.id === value)?.help(noun)}</p>
     </section>
   );
 }
